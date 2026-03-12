@@ -61,7 +61,6 @@ class NumberGame:
 
         self.entry = tk.Entry(self.root, font=("Arial",14))
         self.entry.pack(pady=10)
-
         self.entry.focus()
 
         self.guess_btn = tk.Button(self.root,text="Guess",command=self.play)
@@ -97,11 +96,14 @@ class NumberGame:
         )
         self.result.pack(pady=15)
 
+        # Restart button (always visible but disabled initially)
         self.restart_btn = tk.Button(
             self.root,
             text="Restart Game",
             command=self.restart
         )
+        self.restart_btn.pack(pady=10)
+        self.restart_btn.config(state="disabled")
 
 
     def play(self):
@@ -134,7 +136,7 @@ class NumberGame:
                 )
 
                 self.guess_btn.config(state="disabled")
-                self.restart_btn.pack(pady=10)
+                self.restart_btn.config(state="normal")
 
             elif result == "greater":
                 self.result.config(text="⬆ Guess a greater number", fg="orange")
@@ -156,7 +158,7 @@ class NumberGame:
                 )
 
                 self.guess_btn.config(state="disabled")
-                self.restart_btn.pack(pady=10)
+                self.restart_btn.config(state="normal")
 
         except ValueError:
             self.result.config(text="Enter a valid number!", fg="red")
